@@ -1,0 +1,35 @@
+{
+  "name": "i-have-adhd",
+  "version": "0.1.0",
+  "description": "Shape opencode output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
+  "type": "module",
+  "main": "./opencode/plugin.js",
+  "exports": {
+    ".": "./opencode/plugin.js"
+  },
+  "files": [
+    "opencode/",
+    "skills/",
+    "logo.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "adhd",
+    "output-style",
+    "productivity",
+    "skills"
+  ],
+  "author": {
+    "name": "Ayoub G.",
+    "url": "https://github.com/ayghri"
+  },
+  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayghri/i-have-adhd.git"
+  },
+  "license": "MIT"
+}

@@ -45,6 +45,19 @@ Then type `$i-have-adhd` to apply the output style explicitly. The skill can als
 
 </details>
 
+<details>
+<summary><strong>opencode</strong></summary>
+
+```bash
+opencode plugin github:ayghri/i-have-adhd -g
+```
+
+Then type `/i-have-adhd`. No local clone needed: opencode fetches the repo and caches it. The plugin also registers the skill with opencode's native skill index, so the model can reach for it on its own.
+
+Want it on every session? `touch ~/.config/opencode/.i-have-adhd-always` (see [INSTALL.md](./INSTALL.md)).
+
+</details>
+
 Install instructions for other coding agents live in [INSTALL.md](./INSTALL.md).
 
 ## What it does

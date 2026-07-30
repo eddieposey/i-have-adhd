@@ -486,7 +486,68 @@ Exceptions: explain fully when asked to explain. Confirm before destructive acti
 </details>
 
 <details>
-<summary><strong>Cursor, OpenCode, Amp, and any other agent-skills harness</strong></summary>
+<summary><strong>opencode</strong></summary>
+
+Ships as a real opencode plugin: it registers the `/i-have-adhd` command, adds the
+skill to opencode's native skill index, and wires the always-on flag.
+
+### Install
+
+Straight from GitHub, no clone:
+
+```bash
+opencode plugin github:ayghri/i-have-adhd -g      # global (~/.config/opencode/opencode.json)
+opencode plugin github:ayghri/i-have-adhd         # this project only (.opencode/opencode.json)
+```
+
+Or edit the config by hand — the `plugin` array takes any spec `bun add` understands
+(`github:owner/repo`, `github:owner/repo#branch`, `git+https://…`, a plain npm name,
+or an absolute path to a local clone):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["github:ayghri/i-have-adhd"]
+}
+```
+
+Installing from your own fork? Swap in `github:<your-username>/i-have-adhd`.
+
+### Verify
+
+```bash
+opencode debug config | grep -A2 '"i-have-adhd"'   # command registered
+opencode debug skill | grep i-have-adhd            # skill indexed
+```
+
+Then start opencode and type `/i-have-adhd`.
+
+### Update
+
+```bash
+opencode plugin github:ayghri/i-have-adhd -g -f
+```
+
+opencode caches the fetched repo under `~/.cache/opencode/packages/`; `-f` replaces it.
+
+### Uninstall
+
+Delete the entry from the `plugin` array in `~/.config/opencode/opencode.json`
+(or the project `opencode.json`).
+
+### Always-on (optional)
+
+```bash
+touch ~/.config/opencode/.i-have-adhd-always
+```
+
+The plugin then appends `SKILL.md` to opencode's `instructions`, so the rules load
+from message one in every session. Delete the file to turn it back off.
+
+</details>
+
+<details>
+<summary><strong>Cursor, Amp, and any other agent-skills harness</strong></summary>
 
 Works with any harness that reads agent skills. Swap `-a <agent>` for yours.
 

@@ -1,0 +1,42 @@
+name: plugin loads in opencode
+
+# Loads this checkout as an opencode plugin in a scratch project and fails if the
+# config hook did not register the command, the skill path, or the always-on flag.
+on:
+  pull_request:
+    paths:
+      - opencode/**
+      - package.json
+      - skills/**
+      - .github/workflows/opencode-plugin-check.yml
+  push:
+    branches: [main]
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install opencode
+        run: npm install -g opencode-ai
+      - name: Load the plugin from this checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/oc" "$HOME/.config/opencode"
+          cd "$RUNNER_TEMP/oc"
+          printf '{"$schema":"https://opencode.ai/config.json","plugin":["%s"]}\n' \
+            "$GITHUB_WORKSPACE" > opencode.json
+
+          opencode debug config > config.json
+          grep -q '"i-have-adhd"' config.json || {
+            echo "::error::/i-have-adhd command not registered"; exit 1; }
+          grep -q "$GITHUB_WORKSPACE/skills" config.json || {
+            echo "::error::skills path not registered"; exit 1; }
+
+          opencode debug skill > skills.json
+          grep -q '"i-have-adhd"' skills.json || {
+            echo "::error::skill not discovered from the registered path"; exit 1; }
+
+          touch "$HOME/.config/opencode/.i-have-adhd-always"
+          opencode debug config > config-always.json
+          grep -q 'skills/i-have-adhd/SKILL.md' config-always.json || {
+            echo "::error::always-on flag did not add SKILL.md to instructions"; exit 1; }
